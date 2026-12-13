@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewHub Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #160d09, #352015);
+            font-family: Arial, sans-serif;
+            color: #f5dfc2;
+        }
+
+        .login-box {
+            width: 350px;
+            padding: 40px;
+            background: #24150e;
+            border: 1px solid #b9854c;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #e5b477;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #c5a98c;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #160d09;
+            border: 1px solid #765438;
+            border-radius: 8px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #d9a15e;
+            color: #24150e;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f2c98f;
+        }
+
+        .error {
+            color: #ff7777;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>BrewHub</h2>
+        <p>Admin Dashboard Login</p>
+
+        <div class="error" id="error-message"></div>
+
+        <form id="login-form">
+
+    <label>Username</label>
+    <input type="text" id="username" required>
+
+    <label>Password</label>
+    <input type="password" id="password" required>
+
+    <button type="submit">Login</button>
+
+</form>
+    </div>
+<script>
+document.getElementById("login-form").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const errorMessage = document.getElementById("error-message");
+
+    errorMessage.textContent = "";
+
+    try {
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            window.location.href = "/admin.html";
+        } else {
+            errorMessage.textContent = data.error;
+        }
+
+    } catch (error) {
+        errorMessage.textContent = "Unable to connect to server.";
+    }
+});
+</script>
+</body>
+</html>

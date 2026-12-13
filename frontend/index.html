@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewHub | Premium Coffee</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Brew<span>Hub.</span></h2>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#menu" class="nav-btn">Order Now</a>
+        <button class="cart-btn">
+    🛒 Cart (<span id="cart-count">0</span>)
+</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">✦ WELCOME TO BREWHUB ✦</p>
+
+        <h1>
+            Discover The<br>
+            Art Of <span>Perfect Coffee</span>
+        </h1>
+
+        <p class="description">
+            Every cup tells a story.
+            Freshly roasted beans, rich aroma
+            and unforgettable taste.
+        </p>
+
+        <a href="#menu" class="main-btn">
+            Explore Our Menu →
+        </a>
+    </div>
+
+    <div class="hero-image">
+    <video autoplay muted loop playsinline>
+        <source src="/static/images/sherlock-coffee.gif.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</div>
+
+</section>
+
+<section class="menu" id="menu">
+    <p class="subtitle">OUR SPECIALITIES</p>
+    <h2>Popular <span>Coffee</span></h2>
+    <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="hot">Hot Coffee</button>
+    <button class="filter-btn" data-filter="cold">Cold Coffee</button>
+</div>
+
+    <div class="products">
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500" alt="Cappuccino">
+        <h3>Cappuccino</h3>
+        <p>Rich espresso with creamy milk foam.</p>
+        <h4>₹180</h4>
+        <button class="add-to-cart"
+        data-name="Cappuccino"
+        data-price="180">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Latte">
+        <h3>Classic Latte</h3>
+        <p>Smooth espresso with steamed milk.</p>
+        <h4>₹200</h4>
+        <button class="add-to-cart"
+        data-name="Classic Latte"
+        data-price="200">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500" alt="Espresso">
+        <h3>Espresso</h3>
+        <p>Strong coffee for true coffee lovers.</p>
+        <h4>₹150</h4>
+        <button class="add-to-cart"
+        data-name="Espresso"
+        data-price="150">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" alt="Mocha">
+        <h3>Chocolate Mocha</h3>
+        <p>Delicious chocolate blended with coffee.</p>
+        <h4>₹230</h4>
+        <button class="add-to-cart"
+        data-name="Chocolate Mocha"
+        data-price="230">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="cold">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500" alt="Cold Brew">
+        <h3>Cold Brew</h3>
+        <p>Slow brewed and refreshingly smooth.</p>
+        <h4>₹220</h4>
+        <button class="add-to-cart"
+        data-name="Cold Brew"
+        data-price="220">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Macchiato">
+        <h3>Caramel Macchiato</h3>
+        <p>Espresso with milk and caramel flavour.</p>
+        <h4>₹250</h4>
+        <button class="add-to-cart"
+        data-name="Caramel Macchiato"
+        data-price="250">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500" alt="Americano">
+        <h3>Americano</h3>
+        <p>Espresso diluted with hot water.</p>
+        <h4>₹170</h4>
+        <button class="add-to-cart"
+        data-name="Americano"
+        data-price="170">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="hot">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Flat White">
+        <h3>Flat White</h3>
+        <p>Velvety milk with rich espresso.</p>
+        <h4>₹210</h4>
+        <button class="add-to-cart"
+        data-name="Flat White"
+        data-price="210">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card" data-category="cold">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500" alt="Iced Coffee">
+        <h3>Iced Coffee</h3>
+        <p>Chilled coffee for refreshing moments.</p>
+        <h4>₹190</h4>
+        <button class="add-to-cart"
+        data-name="Iced Coffee"
+        data-price="190">
+    Add to Cart
+</button>
+    </div>
+
+</div>
+</section>
+
+<footer id="contact">
+    <h2>Brew<span>Hub.</span></h2>
+    <p>Crafted with love. Served with passion. ☕</p>
+    <p>© 2026 BrewHub Coffee</p>
+</footer>
+<script>
+const filterButtons = document.querySelectorAll(".filter-btn");
+const products = document.querySelectorAll(".product-card");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.filter;
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        products.forEach(product => {
+            const category = product.dataset.category;
+
+            if (selectedCategory === "all" ||
+                category === selectedCategory) {
+                product.classList.remove("hide");
+            } else {
+                product.classList.add("hide");
+            }
+        });
+    });
+});
+</script>
+
+<div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+
+        <button class="close-cart" id="close-cart">×</button>
+
+        <h2>Your <span>Cart</span></h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            Total: ₹<span id="cart-total">0</span>
+        </div>
+
+        <button class="checkout-btn">
+            Proceed to Checkout
+        </button>
+
+    </div>
+</div>
+
+<!-- Checkout Section -->
+<div class="checkout-modal" id="checkout-modal">
+
+    <div class="checkout-content">
+
+        <button class="close-checkout" id="close-checkout">×</button>
+
+        <h2>Complete Your <span>Order</span></h2>
+
+        <form id="checkout-form">
+
+            <label>Full Name</label>
+            <input type="text" id="customer-name"
+                   placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customer-phone"
+                   placeholder="Enter phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customer-address"
+                      placeholder="Enter your address"
+                      required></textarea>
+
+            <h3>Order Summary</h3>
+            <div id="checkout-items"></div>
+
+            <h3>Total: ₹<span id="checkout-total">0</span></h3>
+
+            <button type="submit" class="place-order-btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- Order Confirmation -->
+<div class="success-modal" id="success-modal">
+
+    <div class="success-content">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Order <span>Confirmed!</span></h2>
+
+        <p class="success-message">
+            Thank you for choosing BrewHub!
+        </p>
+
+        <p class="order-id">
+    Order ID: #<span id="order-id">0</span>
+</p>
+
+        <p class="success-description">
+            Your coffee is being prepared with love.
+        </p>
+
+        <div class="success-divider"></div>
+
+        <h3>Enjoy Your Coffee ☕</h3>
+
+        <button id="continue-shopping">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+let cart = [];
+
+function updateCart() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    document.getElementById("cart-count").textContent = totalItems;
+    document.getElementById("cart-total").textContent = totalPrice;
+
+    const cartItems = document.getElementById("cart-items");
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+        cartItems.innerHTML = cart.map(item => `
+            <div class="cart-row">
+                <div>
+                    <strong>${item.name}</strong>
+                    <p>₹${item.price} × ${item.quantity}</p>
+                </div>
+                <button class="remove-cart-item"
+                        data-name="${item.name}">Remove</button>
+            </div>
+        `).join("");
+    }
+
+    document.querySelectorAll(".product-card").forEach(card => {
+        const button = card.querySelector(".add-to-cart, .quantity-control");
+        if (!button) return;
+
+        const name = card.querySelector("h3").textContent;
+        const item = cart.find(i => i.name === name);
+
+        if (item) {
+            button.outerHTML = `
+                <div class="quantity-control">
+                    <button class="qty-minus" data-name="${name}">−</button>
+                    <span class="qty-count">${item.quantity}</span>
+                    <button class="qty-plus" data-name="${name}">+</button>
+                </div>`;
+        } else {
+            button.outerHTML = `
+                <button class="add-to-cart"
+                        data-name="${name}"
+                        data-price="${card.querySelector("h4").textContent.replace("₹","")}">
+                    Add to Cart
+                </button>`;
+        }
+    });
+}
+
+document.addEventListener("click", function(e) {
+    const target = e.target;
+
+    if (target.classList.contains("add-to-cart")) {
+        const name = target.dataset.name;
+        const price = Number(target.dataset.price);
+        const item = cart.find(i => i.name === name);
+
+        if (item) item.quantity++;
+        else cart.push({ name, price, quantity: 1 });
+
+        updateCart();
+    }
+
+    if (target.classList.contains("qty-plus")) {
+        const item = cart.find(i => i.name === target.dataset.name);
+        if (item) item.quantity++;
+        updateCart();
+    }
+
+    if (target.classList.contains("qty-minus")) {
+        const item = cart.find(i => i.name === target.dataset.name);
+        if (item) {
+            item.quantity--;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== target.dataset.name);
+            }
+        }
+        updateCart();
+    }
+
+    if (target.classList.contains("remove-cart-item")) {
+        cart = cart.filter(i => i.name !== target.dataset.name);
+        updateCart();
+    }
+});
+
+document.querySelector(".cart-btn").addEventListener("click", () => {
+    document.getElementById("cart-modal").style.display = "flex";
+});
+
+document.getElementById("close-cart").addEventListener("click", () => {
+    document.getElementById("cart-modal").style.display = "none";
+});
+
+document.getElementById("cart-modal").addEventListener("click", e => {
+    if (e.target.id === "cart-modal") {
+        e.target.style.display = "none";
+    }
+});
+
+updateCart();
+
+// Open Checkout
+document.querySelector(".checkout-btn").addEventListener("click", () => {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const checkoutItems = document.getElementById("checkout-items");
+
+    checkoutItems.innerHTML = cart.map(item => `
+        <div class="cart-row">
+            <span>${item.name} × ${item.quantity}</span>
+            <strong>₹${item.price * item.quantity}</strong>
+        </div>
+    `).join("");
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("checkout-total").textContent = total;
+
+    document.getElementById("cart-modal").style.display = "none";
+    document.getElementById("checkout-modal").style.display = "flex";
+});
+
+// Close Checkout
+document.getElementById("close-checkout").addEventListener("click", () => {
+    document.getElementById("checkout-modal").style.display = "none";
+});
+
+// Place Order
+document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (cart.length === 0) return;
+
+    const orderData = {
+        name: document.getElementById("customer-name").value,
+        phone: document.getElementById("customer-phone").value,
+        address: document.getElementById("customer-address").value,
+        items: cart,
+        total: cart.reduce(
+            (sum, item) => sum + item.price * item.quantity, 0
+        )
+    };
+
+    try {
+        const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Order failed");
+        }
+
+        document.getElementById("checkout-modal").style.display = "none";
+        document.getElementById("order-id").textContent = result.order_id;
+        document.getElementById("success-modal").style.display = "flex";
+
+        cart = [];
+        updateCart();
+        document.getElementById("checkout-form").reset();
+
+        console.log(result);
+
+    } catch (error) {
+        alert("Unable to place order. Please try again.");
+        console.error(error);
+    }
+});
+
+
+// Continue Shopping
+document.getElementById("continue-shopping").addEventListener("click", () => {
+
+    document.getElementById("success-modal").style.display = "none";
+
+    document.getElementById("menu").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+</script>
+
+
+</body>
+</html>

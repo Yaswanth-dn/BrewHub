@@ -1,0 +1,35 @@
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: brewhub-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: brewhub-backend
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: brewhub-db
+    environment:
+      POSTGRES_DB: brewhub_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  postgres_data:

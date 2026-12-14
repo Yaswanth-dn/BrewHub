@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: brewhub-frontend:latest
-          imagePullPolicy: Never
+          image: yaswanthdn/brewhub-frontend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
 

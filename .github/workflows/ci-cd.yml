@@ -29,3 +29,25 @@ jobs:
         context: ./backend
         push: true
         tags: ${{ secrets.DOCKERHUB_USERNAME }}/brewhub-backend:latest
+
+  deploy-to-minikube:
+    needs: build-and-push
+    runs-on: self-hosted
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        
+      - name: Check Kubernetes connection
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Deploy latest images to Minikube
+        run: |
+          kubectl rollout restart deployment/backend
+          kubectl rollout restart deployment/frontend
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/backend --timeout=180s
+          kubectl rollout status deployment/frontend --timeout=180s

@@ -38,14 +38,15 @@ jobs:
         shell: powershell
     env:
       KUBECTL: 'C:\Tools\kubectl.exe'
+      KUBECONFIG: 'C:\Tools\kube\config'
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
       - name: Diagnose Runner Environment
         run: |
           whoami
-          Test-Path $env:KUBECTL
-          & $env:KUBECTL version --client
+          & $env:KUBECTL config current-context
+          & $env:KUBECTL get nodes
 
       - name: Check Kubernetes connection
         run: |

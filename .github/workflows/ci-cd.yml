@@ -42,11 +42,6 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
-      - name: Diagnose Runner Environment
-        run: |
-          whoami
-          & $env:KUBECTL config current-context
-          & $env:KUBECTL get nodes
 
       - name: Check Kubernetes connection
         run: |
@@ -57,8 +52,12 @@ jobs:
         run: |
           & $env:KUBECTL rollout restart deployment/backend
           & $env:KUBECTL rollout restart deployment/frontend
+          & $env:KUBECTL rollout restart deployment/brewhub-backend
+          & $env:KUBECTL rollout restart deployment/brewhub-frontend
 
       - name: Verify deployment
         run: |
           & $env:KUBECTL rollout status deployment/backend --timeout=180s
           & $env:KUBECTL rollout status deployment/frontend --timeout=180s
+          & $env:KUBECTL rollout status deployment/brewhub-backend --timeout=180s
+          & $env:KUBECTL rollout status deployment/brewhub-frontend --timeout=180s

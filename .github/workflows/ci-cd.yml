@@ -41,10 +41,24 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
-        
+      - name: Diagnose Runner Environment
+        run: |
+          Write-Host "Runner identity:"
+          whoami
+
+          Write-Host "Kubectl path:"
+          Write-Host $env:KUBECTL
+
+          Write-Host "Kubectl file exists:"
+          Test-Path $env:KUBECTL
+
+          Write-Host "User profile:"
+          Write-Host $env:USERPROFILE
+
+          Write-Host "Kubeconfig exists:"
+          Test-Path "$env:USERPROFILE\.kube\config"
+
       - name: Check Kubernetes connection
-
-
         run: |
           & $env:KUBECTL config current-context
           & $env:KUBECTL get nodes

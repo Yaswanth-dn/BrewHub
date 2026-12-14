@@ -36,21 +36,25 @@ jobs:
     defaults:
       run:
         shell: powershell
+    env:
+      KUBECTL: 'C:\Users\Hi\AppData\Local\Programs\DockerDesktop\resources\bin\kubectl.exe'
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
         
       - name: Check Kubernetes connection
+
+
         run: |
-          kubectl config current-context
-          kubectl get nodes
+          & $env:KUBECTL config current-context
+          & $env:KUBECTL get nodes
 
       - name: Deploy latest images to Minikube
         run: |
-          kubectl rollout restart deployment/backend
-          kubectl rollout restart deployment/frontend
+          & $env:KUBECTL rollout restart deployment/backend
+          & $env:KUBECTL rollout restart deployment/frontend
 
       - name: Verify deployment
         run: |
-          kubectl rollout status deployment/backend --timeout=180s
-          kubectl rollout status deployment/frontend --timeout=180s
+          & $env:KUBECTL rollout status deployment/backend --timeout=180s
+          & $env:KUBECTL rollout status deployment/frontend --timeout=180s

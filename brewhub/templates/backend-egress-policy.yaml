@@ -1,0 +1,32 @@
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: brewhub-backend-egress-policy
+
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: brewhub-backend
+
+  policyTypes:
+    - Egress
+
+  egress:
+    # Allow Backend to connect to PostgreSQL
+    - to:
+        - podSelector:
+            matchLabels:
+              app: postgres
+      ports:
+        - protocol: TCP
+          port: 5432
+
+    # Allow DNS resolution through UDP and TCP
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

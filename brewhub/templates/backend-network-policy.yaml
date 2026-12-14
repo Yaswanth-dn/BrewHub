@@ -1,0 +1,31 @@
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: brewhub-backend-network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: brewhub-backend
+
+  policyTypes:
+    - Ingress
+
+  ingress:
+    - from:
+        # Allow Frontend Pods
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: brewhub-frontend
+
+        # Allow NGINX Ingress Controller
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: controller
+
+      ports:
+        - protocol: TCP
+          port: 5000

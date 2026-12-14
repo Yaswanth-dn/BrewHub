@@ -1,0 +1,7 @@
+BrewHub Helm deployment installed successfully!
+
+Access the application:
+http://brewhub-helm.local
+
+API health check:
+/api/health/db

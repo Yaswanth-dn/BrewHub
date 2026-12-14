@@ -1,0 +1,28 @@
+
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: brewhub-helm-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: brewhub-helm.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: brewhub-backend
+                port:
+                  number: 5000
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: brewhub-frontend
+                port:
+                  number: 80
+{{- end }}

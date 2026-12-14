@@ -37,26 +37,15 @@ jobs:
       run:
         shell: powershell
     env:
-      KUBECTL: 'C:\Users\Hi\AppData\Local\Programs\DockerDesktop\resources\bin\kubectl.exe'
+      KUBECTL: 'C:\Tools\kubectl.exe'
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
       - name: Diagnose Runner Environment
         run: |
-          Write-Host "Runner identity:"
           whoami
-
-          Write-Host "Kubectl path:"
-          Write-Host $env:KUBECTL
-
-          Write-Host "Kubectl file exists:"
           Test-Path $env:KUBECTL
-
-          Write-Host "User profile:"
-          Write-Host $env:USERPROFILE
-
-          Write-Host "Kubeconfig exists:"
-          Test-Path "$env:USERPROFILE\.kube\config"
+          & $env:KUBECTL version --client
 
       - name: Check Kubernetes connection
         run: |

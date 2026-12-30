@@ -392,31 +392,31 @@ The database stores customer order details, ordered items, total amount, order c
 
 The BrewHub home dashboard welcomes customers with the coffee shop interface and provides easy navigation to explore the website.
 
-![BrewHub Home Dashboard](screenshots/application/home-dashboard.webp)
+![BrewHub Home Dashboard](screenshots/applications/Home-dashboard.png)
 
 ### 2. Menu
 
 The menu page displays the available coffee products with their images, prices, and options to add items to the cart.
 
-![BrewHub Menu](screenshots/application/menu.webp)
+![BrewHub Menu](screenshots/applications/Menu.png)
 
 ### 3. Shopping Cart
 
 The cart page displays selected coffee items, quantities, item prices, and the total order amount.
 
-![BrewHub Shopping Cart](screenshots/application/cart.webp)
+![BrewHub Shopping Cart](screenshots/applications/cart.png)
 
 ### 4. Checkout Details
 
 Customers can enter their delivery information and review their selected items and total amount before placing an order.
 
-![BrewHub Checkout Details](screenshots/application/checkout.webp)
+![BrewHub Checkout Details](screenshots/applications/checkout details.png)
 
 ### 5. Order Confirmation
 
 After successful checkout, BrewHub displays an order confirmation message along with the generated Order ID.
 
-![BrewHub Order Confirmation](screenshots/application/order-confirmation.webp)
+![BrewHub Order Confirmation](screenshots/applications/order confirmation.png)
 
 ---
 

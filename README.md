@@ -410,13 +410,13 @@ The cart page displays selected coffee items, quantities, item prices, and the t
 
 Customers can enter their delivery information and review their selected items and total amount before placing an order.
 
-![BrewHub Checkout Details](screenshots/applications/checkout details.png)
+![BrewHub Checkout Details](screenshots/applications/checkout-details.png)
 
 ### 5. Order Confirmation
 
 After successful checkout, BrewHub displays an order confirmation message along with the generated Order ID.
 
-![BrewHub Order Confirmation](screenshots/applications/order confirmation.png)
+![BrewHub Order Confirmation](screenshots/applications/order-confirmation.png)
 
 ---
 

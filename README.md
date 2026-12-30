@@ -386,6 +386,42 @@ The database stores customer order details, ordered items, total amount, order c
 
 ---
 
+## Monitoring and Observability
+
+BrewHub uses Prometheus and Grafana for application and infrastructure monitoring. These tools help observe system performance, identify potential issues, and understand resource utilization.
+
+### 1. Prometheus
+
+Prometheus is used as the metrics collection and monitoring tool.
+
+**Key responsibilities:**
+- Collects application and infrastructure metrics.
+- Monitors CPU and memory utilization.
+- Tracks application metrics and request activity.
+- Provides metric data for performance analysis.
+- Helps identify monitoring target availability.
+
+### 2. Grafana
+
+Grafana is used to visualize monitoring metrics through interactive dashboards.
+
+**Key responsibilities:**
+- Visualizes metrics collected by Prometheus.
+- Displays CPU and memory utilization.
+- Helps analyze application performance.
+- Tracks request rates and response times when those metrics are exposed.
+- Provides dashboards for monitoring system health.
+
+### Monitoring Benefits
+
+- Improved application observability.
+- Better understanding of resource utilization.
+- Early identification of potential performance issues.
+- Centralized visualization of monitoring metrics.
+- Supports troubleshooting and performance analysis.
+
+---
+
 ### Application Screenshots
 
 ### 1. Home Dashboard

@@ -386,33 +386,37 @@ The database stores customer order details, ordered items, total amount, order c
 
 ---
 
-## 📸 Application Screenshots
+### Application Screenshots
 
-The following screenshots are from the actual BrewHub application.
+### 1. Home Dashboard
 
-### 1. Customer Checkout
+The BrewHub home dashboard welcomes customers with the coffee shop interface and provides easy navigation to explore the website.
 
-Customers can review selected coffee products, enter delivery details, and place an order.
+![BrewHub Home Dashboard](screenshots/application/home-dashboard.webp)
 
-![BrewHub checkout page](screenshots/application/checkout.webp)
+### 2. Menu
 
-### 2. Order Confirmation
+The menu page displays the available coffee products with their images, prices, and options to add items to the cart.
 
-After successful checkout, the application displays the order confirmation and generated order ID.
+![BrewHub Menu](screenshots/application/menu.webp)
 
-![BrewHub order confirmation](screenshots/application/order-confirmation.webp)
+### 3. Shopping Cart
 
-### 3. Admin Dashboard
+The cart page displays selected coffee items, quantities, item prices, and the total order amount.
 
-The administrator can view customer orders, revenue, pending orders, and order information.
+![BrewHub Shopping Cart](screenshots/application/cart.webp)
 
-![BrewHub admin dashboard](screenshots/application/admin-dashboard.webp)
+### 4. Checkout Details
 
-### 4. Order Status Management
+Customers can enter their delivery information and review their selected items and total amount before placing an order.
 
-Administrators can update order statuses. The screenshot demonstrates a successful update to Delivered.
+![BrewHub Checkout Details](screenshots/application/checkout.webp)
 
-![BrewHub order status update](screenshots/application/admin-status-update.webp)
+### 5. Order Confirmation
+
+After successful checkout, BrewHub displays an order confirmation message along with the generated Order ID.
+
+![BrewHub Order Confirmation](screenshots/application/order-confirmation.webp)
 
 ---
 

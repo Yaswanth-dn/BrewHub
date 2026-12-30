@@ -418,6 +418,12 @@ After successful checkout, BrewHub displays an order confirmation message along 
 
 ![BrewHub Order Confirmation](screenshots/applications/order-confirmation.png)
 
+### 6. Admin Dashboard
+
+The BrewHub admin dashboard allows administrators to monitor customer orders, view total revenue, track pending orders, and manage order information from a centralized interface.
+
+![BrewHub Admin Dashboard](screenshots/applications/Admin-dashboard.png)
+
 ---
 
 ## 🚀 Deployment and Verification
